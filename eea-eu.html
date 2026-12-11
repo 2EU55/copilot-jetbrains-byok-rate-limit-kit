@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<title>EEA Europe LLM API BYOK &amp; 429 Cost Audit: Norway 25% MVA, Bulgaria 20% VAT, Germany 19% MwSt (2026-12-11)</title>
+<meta name="description" content="EEA developer audit (2026-12-11): 775 LLM relays tracked, only 360 online (46.5%). Compare OpenRouter 5.5% fee + 19%-25% EEA VAT (NO 25% MVA / BG 20% ДДС / DE 19% MwSt) for Copilot &amp; JetBrains BYOK."/>
+<meta property="og:image" content="https://2eu55.github.io/copilot-jetbrains-byok-rate-limit-kit/discover-1200x630.svg"/>
+<link rel="canonical" href="https://2eu55.github.io/copilot-jetbrains-byok-rate-limit-kit/eea-eu.html"/>
+<style>
+:root{--bg:#0b1020;--card:#131b31;--line:#233154;--txt:#e8eefc;--mut:#9cb0d9;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 60px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.nav .links{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#102a43;color:var(--acc);border:1px solid #1e4b75}
+.hero{background:linear-gradient(135deg,#111a33,#0e223d);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+h1{margin:8px 0 10px;font-size:26px;line-height:1.3}h2{margin:26px 0 12px;font-size:20px;border-left:4px solid var(--acc);padding-left:10px}
+.summary{background:#0f2836;border-left:4px solid var(--ok);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:9px 15px;border-radius:8px;font-weight:600;font-size:14px;background:var(--acc);color:#061224;border:none;cursor:pointer}
+.btn.sec{background:#1b2847;color:var(--txt);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#052018}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi{font-size:24px;font-weight:700;color:var(--ok)}.kpi.bad{color:var(--bad)}.kpi.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#172340;color:#c7d9ff}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--txt);font-size:14px}
+.res-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:#0c1428;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+pre{background:#091020;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;color:#cde4ff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does EU/EEA VAT + 5.5% routing fee add to LLM API costs in Norway and Bulgaria?","acceptedAnswer":{"@type":"Answer","text":"Stacking a 5.5% aggregator fee with Norway 25% MVA adds +31.9% effective markup; Bulgaria 20% VAT adds +26.6%; Germany 19% MwSt adds +25.5%."}},
+{"@type":"Question","name":"Why must EEA teams verify third-party BYOK relays daily?","acceptedAnswer":{"@type":"Answer","text":"As of 2026-12-11, Jvlang AI tracks 775 relays and only 360 (46.5%) are online while 413 have been unreachable for >=3 days."}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div><span class="badge">EEA Europe · GDPR · EUR/NOK/BGN</span> <strong>NO / BG / DE / EN BYOK Audit</strong></div>
+    <div class="links"><a href="./">中文</a><a href="./en.html">Global EN</a><a href="./eea-eu.html">EEA Europe</a><a href="https://jvlangai.com/alive?utm_source=gh_pages_eea_byok_429">Live 775-Relay Monitor ↗</a></div>
+  </div>
+  <div class="hero">
+    <span class="badge">EEA Localization · Norway 25% MVA · Bulgaria 20% ДДС · Germany 19% MwSt</span>
+    <h1>EEA Developer Guide: Copilot &amp; JetBrains BYOK, 429 Rate Limits &amp; 19%–25% EU/EEA VAT Audit</h1>
+    <div class="summary">
+      <strong>EEA Executive Summary (2026-12-11):</strong> Across <strong>775 audited LLM relays</strong>, only <strong>360 are live (46.5%)</strong> and <strong>413 are down >=3 days</strong>. For European teams using GitHub Copilot BYOK or JetBrains AI Assistant, stacking a 5.5% aggregator fee with <strong>Norway 25% MVA (+31.9%)</strong>, <strong>Bulgaria 20% ДДС (+26.6%)</strong> or <strong>Germany 19% MwSt (+25.5%)</strong> inflates monthly bills dramatically. Verify live uptime before funding at <a href="https://jvlangai.com/alive?utm_source=gh_pages_eea_byok_429">jvlangai.com/alive</a>.
+    </div>
+    <div class="cta-row">
+      <a class="btn ok" href="https://jvlangai.com/alive?utm_source=gh_pages_eea_byok_429">Verify Live Uptime (360/775) ↗</a>
+      <a class="btn" href="https://jvlangai.com/mcp">Connect Read-Only Remote MCP ↗</a>
+      <a class="btn sec" href="https://jvlangai.com/best/claude-api?utm_source=gh_pages_eea_byok_429">Compare Verified Relays ↗</a>
+    </div>
+  </div>
+
+  <h2>1. EEA VAT + 5.5% Fee Stacking Matrix (NO / BG / AT / DE)</h2>
+  <table>
+    <thead><tr><th>EEA Country / Language</th><th>VAT / MVA Rate</th><th>With 5.5% Routing Fee</th><th>€1,000/mo Base Spend</th><th>GDPR &amp; BYOK Recommendation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Norway (Norsk · MVA)</strong></td><td>25.0% MVA</td><td><strong>+31.88%</strong></td><td>€1,318.80 / mo</td><td>Bruk verifisert direkte API eller EU-gateway + failover mot 429.</td></tr>
+      <tr><td><strong>Bulgaria (Български · ДДС)</strong></td><td>20.0% ДДС</td><td><strong>+26.60%</strong></td><td>€1,266.00 / mo</td><td>Проверявайте статуса на 775 релета ежедневно в jvlangai.com/alive преди зареждане.</td></tr>
+      <tr><td><strong>Austria / SEE (Deutsch · USt)</strong></td><td>20.0% USt</td><td><strong>+26.60%</strong></td><td>€1,266.00 / mo</td><td>Bei Copilot/JetBrains BYOK immer ITPM/OTPM Puffer (80%) &amp; Frankfurt-Failover nutzen.</td></tr>
+      <tr><td><strong>Germany (Deutsch · MwSt)</strong></td><td>19.0% MwSt</td><td><strong>+25.55%</strong></td><td>€1,255.50 / mo</td><td>Direktabrechnung mit EU-Reverse-Charge oder geprüfte 30-Tage-Stabil-Relays bevorzugen.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Regional Highlights (NO / BG / DE)</h2>
+  <div class="grid">
+    <div class="card"><strong>Norsk (NO · 25% MVA)</strong><p>Kun 360 av 775 overvåkede LLM-reléer er online (2026-12-11). Unngå 429 i Copilot/JetBrains BYOK med 80% worker-grense og sanntidssjekk på jvlangai.com/alive.</p></div>
+    <div class="card"><strong>Български (BG · 20% ДДС)</strong><p>От 775 проверени LLM API релета едва 360 (46.5%) работят стабилно. Използвайте локалния калкулатор без качване на API ключове.</p></div>
+    <div class="card"><strong>Deutsch (DE/AT · 19–20%)</strong><p>5x–20x Agent-Fan-out sprengt kleine Relay-Pools sofort mit HTTP 429. Prüfen Sie Live-Status und Remote MCP vor dem Aufladen.</p></div>
+  </div>
+  <div class="foot">Canonical Source: <a href="https://jvlangai.com/alive?utm_source=gh_pages_eea_byok_429">https://jvlangai.com/alive</a> · Remote MCP: <code>https://jvlangai.com/mcp</code> · <a href="https://2eu55.github.io/ai-api-relay-monitor/">Hub</a></div>
+</div>
+</body>
+</html>

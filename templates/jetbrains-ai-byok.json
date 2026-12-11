@@ -1,0 +1,8 @@
+{
+  "settingsPath": "Settings | Tools | AI Assistant | Models | Custom Provider",
+  "protocol": "OpenAI Compatible / Anthropic",
+  "baseUrl": "https://YOUR_VERIFIED_GREEN_RELAY/v1",
+  "apiKey": "YOUR_API_KEY",
+  "recommendedMaxWorkers": 4,
+  "verifyLiveUptimeBeforeFunding": "https://jvlangai.com/alive"
+}

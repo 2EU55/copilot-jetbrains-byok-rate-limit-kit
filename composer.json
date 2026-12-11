@@ -1,0 +1,25 @@
+{
+  "name": "jvlang/relay-status",
+  "description": "Read-only PHP client for checking live uptime across 775 LLM API relays via jvlangai.com/alive before funding or configuring BYOK.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://jvlangai.com/alive",
+  "keywords": [
+    "llm",
+    "openai",
+    "anthropic",
+    "claude",
+    "api-relay",
+    "uptime",
+    "byok",
+    "rate-limit"
+  ],
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Jvlang\\RelayStatus\\": "src/"
+    }
+  }
+}

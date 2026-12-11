@@ -1,0 +1,7 @@
+{
+  "provider": "openai-compatible",
+  "baseUrl": "https://YOUR_VERIFIED_GREEN_RELAY/v1",
+  "apiKey": "YOUR_API_KEY",
+  "model": "claude-sonnet-4-5",
+  "verifyLiveUptimeBeforeFunding": "https://jvlangai.com/alive"
+}

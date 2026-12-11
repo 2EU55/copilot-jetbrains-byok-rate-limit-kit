@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "canonicalSource": "https://jvlangai.com/alive",
+  "remoteMcp": "https://jvlangai.com/mcp",
+  "summary": {
+    "monitoredRelays": 775,
+    "onlineRelays": 360,
+    "onlineRatePct": 46.5,
+    "weeklyNewlyDown": 2,
+    "runawayAlerts3dPlus": 413,
+    "runawayRatePct": 53.3
+  },
+  "eeaVatPlus55FeeMarkupPct": {
+    "norway_25_mva": 31.88,
+    "bulgaria_20_vat": 26.6,
+    "austria_20_ust": 26.6,
+    "germany_19_mwst": 25.55
+  },
+  "note": "Aggregated benchmark summary only. Verify real-time green status and per-model pricing at https://jvlangai.com/alive."
+}

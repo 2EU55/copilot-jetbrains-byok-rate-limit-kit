@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<title>GitHub Copilot &amp; JetBrains BYOK Custom Relay Setup + LLM 429 Rate-Limit Calculator (2026-12-11)</title>
+<meta name="description" content="As of 2026-12-11, Jvlang AI monitors 775 LLM API relays: only 360 are online (46.5%) while 413 have been down >=3 days. Zero-upload Little's Law RPM/ITPM/OTPM 429 calculator + BYOK templates."/>
+<meta property="og:title" content="Copilot &amp; JetBrains BYOK + LLM 429 Concurrency Calculator"/>
+<meta property="og:image" content="https://2eu55.github.io/copilot-jetbrains-byok-rate-limit-kit/discover-1200x630.svg"/>
+<link rel="canonical" href="https://2eu55.github.io/copilot-jetbrains-byok-rate-limit-kit/en.html"/>
+<style>
+:root{--bg:#0b1020;--card:#131b31;--line:#233154;--txt:#e8eefc;--mut:#9cb0d9;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 18px 60px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.nav .links{display:flex;flex-wrap:wrap;gap:12px;font-size:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#102a43;color:var(--acc);border:1px solid #1e4b75}
+.hero{background:linear-gradient(135deg,#111a33,#0e223d);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+h1{margin:8px 0 10px;font-size:26px;line-height:1.3}h2{margin:26px 0 12px;font-size:20px;border-left:4px solid var(--acc);padding-left:10px}
+.summary{background:#0f2836;border-left:4px solid var(--ok);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:9px 15px;border-radius:8px;font-weight:600;font-size:14px;background:var(--acc);color:#061224;border:none;cursor:pointer}
+.btn.sec{background:#1b2847;color:var(--txt);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#052018}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi{font-size:24px;font-weight:700;color:var(--ok)}.kpi.bad{color:var(--bad)}.kpi.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#172340;color:#c7d9ff}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1428;color:var(--txt);font-size:14px}
+.res-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:#0c1428;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+pre{background:#091020;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;color:#cde4ff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"LLM API Relay Survival & BYOK Rate-Limit Audit (2026-12-11)","description":"775 relays monitored daily: 360 online (46.5%), 413 down >=3 days (53.3%), 2 newly down this week.","url":"https://jvlangai.com/alive","dateModified":"2026-12-11"}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div><span class="badge">2026-12-11 Live Audit</span> <strong>Jvlang AI · BYOK &amp; Anti-429 Kit</strong></div>
+    <div class="links"><a href="./">中文</a><a href="./en.html">Global EN</a><a href="./eea-eu.html">EEA (NO/BG/DE/EN)</a><a href="https://jvlangai.com/alive?utm_source=gh_pages_byok_429_en">Live Monitor ↗</a></div>
+  </div>
+  <div class="hero">
+    <span class="badge">Zero-Upload Browser Tool · Packagist PHP · RubyGems · AgenticSkills</span>
+    <h1>GitHub Copilot &amp; JetBrains BYOK Custom API Relay + LLM 429 Concurrency Calculator</h1>
+    <div class="summary">
+      <strong>Key Finding (2026-12-11):</strong> Across <strong>775 audited third-party LLM relays</strong>, only <strong>360 remain online (46.5%)</strong> while <strong>413 trigger >=3-day outage alerts (53.3%)</strong>. Multi-step IDE agents fan out <strong>5x–20x</strong> requests per prompt, instantly hitting 429 on low-pool relays. Always verify live green uptime at <a href="https://jvlangai.com/alive?utm_source=gh_pages_byok_429_en">jvlangai.com/alive</a> before funding any balance.
+    </div>
+    <div class="cta-row">
+      <a class="btn ok" href="https://jvlangai.com/alive?utm_source=gh_pages_byok_429_en">Check 775 Live Relays ↗</a>
+      <a class="btn" href="https://jvlangai.com/best/claude-api?utm_source=gh_pages_byok_429_en">Stable Claude Relays ↗</a>
+      <a class="btn sec" href="https://jvlangai.com/mcp">Zero-Install Remote MCP ↗</a>
+      <a class="btn sec" href="https://jvlangai.com/go/tencent-lighthouse?utm_source=gh_pages_byok_429_en">Self-Host Failover Gateway ↗</a>
+    </div>
+  </div>
+  <h2>1. Interactive Little's Law RPM / ITPM / OTPM 429 Calculator (100% Local)</h2>
+  <div class="calc">
+    <div class="presets">
+      <button class="btn sec" onclick="applyPreset('claude')">Claude Code Refactor</button>
+      <button class="btn sec" onclick="applyPreset('dify')">Dify Workflow</button>
+      <button class="btn sec" onclick="applyPreset('n8n')">n8n Agent Queue</button>
+      <button class="btn sec" onclick="applyPreset('burst')">12x Burst Agent</button>
+    </div>
+    <div class="inputs">
+      <div><label>RPM Limit</label><input id="rpm" type="number" oninput="recalc()"/></div>
+      <div><label>ITPM Limit (Input tok/min)</label><input id="itpm" type="number" oninput="recalc()"/></div>
+      <div><label>OTPM Limit (Output tok/min)</label><input id="otpm" type="number" oninput="recalc()"/></div>
+      <div><label>Avg Input Tokens</label><input id="inTok" type="number" oninput="recalc()"/></div>
+      <div><label>Avg Output Tokens</label><input id="outTok" type="number" oninput="recalc()"/></div>
+      <div><label>Avg Latency (sec)</label><input id="lat" type="number" oninput="recalc()"/></div>
+      <div><label>Agent Fan-out (x)</label><input id="fanout" type="number" oninput="recalc()"/></div>
+      <div><label>Prompt Cache Hit (%)</label><input id="cacheHit" type="number" oninput="recalc()"/></div>
+    </div>
+    <div class="res-box">
+      <div><div style="font-size:12px;color:#9cb0d9">Effective Throughput</div><div id="out-reqmin" class="kpi">--</div></div>
+      <div><div style="font-size:12px;color:#9cb0d9">Safe Workers (80%)</div><div id="out-workers" class="kpi warn">--</div></div>
+      <div><div style="font-size:12px;color:#9cb0d9">Safe Agent Tasks/min</div><div id="out-tasks" class="kpi">--</div></div>
+      <div><div style="font-size:12px;color:#9cb0d9">Primary Bottleneck</div><div id="out-bn" style="font-size:16px;font-weight:700;color:#f87171;margin-top:6px">--</div></div>
+    </div>
+  </div>
+  <h2>2. Copilot BYOK vs JetBrains AI Assistant Relay Compatibility</h2>
+  <table>
+    <thead><tr><th>IDE</th><th>BYOK Menu</th><th>Protocol</th><th>Common 429/400 Cause</th><th>Live Verification</th></tr></thead>
+    <tbody>
+      <tr><td><strong>GitHub Copilot BYOK</strong></td><td>Manage Models → OpenAI Compatible / Anthropic</td><td>Chat Completions / Messages</td><td>Missing tool_choice or cache_control forwarding</td><td><a href="https://jvlangai.com/alive?utm_source=gh_pages_byok_429_en">Verify Green Status</a></td></tr>
+      <tr><td><strong>JetBrains AI Assistant</strong></td><td>Settings → Tools → AI Assistant → Models</td><td>OpenAI / Anthropic</td><td>High autocomplete concurrency exhausting small relay pools</td><td><a href="https://jvlangai.com/best/claude-api?utm_source=gh_pages_byok_429_en">Compare Stable Relays</a></td></tr>
+      <tr><td><strong>PHP / Ruby Backends</strong></td><td>Packagist <code>composer.json</code> / RubyGems CLI</td><td>Read-only JSON / Remote MCP</td><td>Hardcoding dead relay domains without preflight health checks</td><td><a href="https://jvlangai.com/mcp">Remote MCP Endpoint</a></td></tr>
+    </tbody>
+  </table>
+  <div class="foot">Canonical live data: <a href="https://jvlangai.com/alive?utm_source=gh_pages_byok_429_en">https://jvlangai.com/alive</a> · <a href="https://2eu55.github.io/ai-api-relay-monitor/">16-Repo Benchmark Hub</a></div>
+</div>
+
+<script>
+const PRESETS = {
+  claude: { rpm: 50, itpm: 80000, otpm: 16000, inTok: 18000, outTok: 900, lat: 14, fanout: 6, cacheHit: 0.75 },
+  dify:   { rpm: 60, itpm: 120000, otpm: 24000, inTok: 6500, outTok: 650, lat: 8, fanout: 4, cacheHit: 0.30 },
+  n8n:    { rpm: 30, itpm: 40000, otpm: 10000, inTok: 5000, outTok: 500, lat: 10, fanout: 10, cacheHit: 0.15 },
+  burst:  { rpm: 100, itpm: 200000, otpm: 40000, inTok: 12000, outTok: 800, lat: 12, fanout: 12, cacheHit: 0.50 }
+};
+function applyPreset(k){
+  const p = PRESETS[k]; if(!p) return;
+  for(const [id,val] of Object.entries(p)){ const el=document.getElementById(id); if(el) el.value = id==='cacheHit'? Math.round(val*100) : val; }
+  recalc();
+}
+function recalc(){
+  const rpm = Math.max(1, +document.getElementById('rpm').value || 50);
+  const itpm = Math.max(1000, +document.getElementById('itpm').value || 80000);
+  const otpm = Math.max(500, +document.getElementById('otpm').value || 16000);
+  const inTok = Math.max(100, +document.getElementById('inTok').value || 10000);
+  const outTok = Math.max(50, +document.getElementById('outTok').value || 800);
+  const lat = Math.max(1, +document.getElementById('lat').value || 10);
+  const fanout = Math.max(1, +document.getElementById('fanout').value || 5);
+  const cacheHit = Math.min(0.95, Math.max(0, (+document.getElementById('cacheHit').value || 0)/100));
+  const effInTok = inTok * (1 - cacheHit * 0.7);
+  const capRpm = rpm;
+  const capItpm = itpm / effInTok;
+  const capOtpm = otpm / outTok;
+  const maxReqPerMin = Math.min(capRpm, capItpm, capOtpm);
+  const bottleneck = capItpm <= capRpm && capItpm <= capOtpm ? 'ITPM (Input Tokens/min)' : (capOtpm <= capRpm ? 'OTPM (Output Tokens/min)' : 'RPM (Requests/min)');
+  const safeWorkers = Math.max(1, Math.floor((maxReqPerMin / 60) * lat * 0.8));
+  const safeUserTasksMin = Math.max(0.1, (maxReqPerMin * 0.8) / fanout).toFixed(1);
+  document.getElementById('out-reqmin').textContent = maxReqPerMin.toFixed(1) + ' req/min';
+  document.getElementById('out-workers').textContent = safeWorkers + ' workers (80%)';
+  document.getElementById('out-tasks').textContent = safeUserTasksMin + ' tasks/min';
+  document.getElementById('out-bn').textContent = bottleneck;
+}
+window.addEventListener('DOMContentLoaded', () => applyPreset('claude'));
+</script>
+
+</body>
+</html>
