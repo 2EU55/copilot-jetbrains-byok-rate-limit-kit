@@ -1,5 +1,9 @@
 # GitHub Copilot & JetBrains BYOK Custom Relay Kit + LLM 429 Concurrency Calculator (2026-12-11)
 
+<!-- JVLANG_W54_SYNC -->
+> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
+<!-- /JVLANG_W54_SYNC -->
+
 > **核心实测结论（2026-12-11）：** 截至今日，巨浪 AI 每日自动监测 **775 家** AI API 中转站仅 **360 家在线（46.5%）**、**413 家连续 ≥3 天失联预警（53.3%）**；Agent 单次提问扇出 **5×–20×** 请求极易触发 429 限流。因每日均有站点失联或改倍率，充值与配置 BYOK 前务必在 **[https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=gh_repo_byok_429)** 核验当日在线绿灯。
 
 - **在线零上传交互版（中文）**：https://2eu55.github.io/copilot-jetbrains-byok-rate-limit-kit/
